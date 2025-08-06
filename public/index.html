@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>短網址產生器</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>短網址產生器</h1>
+            <p class="subtitle">快速將長網址轉換為簡短的網址</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <form id="shortenForm">
+                    <div class="form-group">
+                        <label for="longUrl">輸入要縮短的網址：</label>
+                        <input type="url" id="longUrl" placeholder="https://example.com/very/long/url" required>
+                    </div>
+                    <button type="submit" id="shortenBtn">
+                        <i class="fas fa-link"></i> 產生短網址
+                    </button>
+                </form>
+
+                <div id="result" class="result">
+                    <h3>您的短網址：</h3>
+                    <p>
+                        <a id="shortUrl" href="#" target="_blank"></a>
+                        <button id="copyBtn" class="copy-btn">
+                            <i class="far fa-copy"></i> 複製
+                        </button>
+                    </p>
+                </div>
+            </div>
+
+            <div class="history">
+                <h2>最近產生的網址</h2>
+                <ul id="historyList" class="history-list">
+                    <!-- 歷史記錄將在這裡動態生成 -->
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2025 短網址產生器 - 簡單、快速、免費</p>
+        </footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

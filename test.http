@@ -1,0 +1,98 @@
+@baseUrl = http://localhost:3000
+###
+POST {{baseUrl}}/api/shorten
+Content-Type: application/json
+
+{
+  "longUrl": "https://google.com"
+}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 59
+etag: W/"3b-6s0MmhnKFCTB08O5OW/ROUmXN80"
+date: Wed, 06 Aug 2025 16:11:48 GMT
+connection: close
+###
+POST {{baseUrl}}/api/shorten
+Content-Type: application/json
+
+{
+  "longUrl": "https://example.com/very/long/url/with/many/parameters?query=test&id=123"
+}
+
+HTTP/1.1 200  - OK
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 59
+etag: W/"3b-0fMzv3cqki7Jh8Bhetyi2Oah80I"
+date: Wed, 06 Aug 2025 16:11:48 GMT
+connection: close
+###
+POST {{baseUrl}}/api/shorten
+Content-Type: application/json
+
+{
+  "longUrl": ""
+}
+
+HTTP/1.1 400  - Bad Request
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 30
+etag: W/"1e-JtQfvXSU/QbNW8kAwFIvH7IVrZ0"
+date: Wed, 06 Aug 2025 16:11:48 GMT
+connection: close
+###
+POST {{baseUrl}}/api/shorten
+Content-Type: application/json
+
+{
+  "longUrl": "not-a-valid-url"
+}
+
+HTTP/1.1 400  - Bad Request
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 33
+etag: W/"21-7F7ba+yq3DbRIz7+Xr/cupcTE94"
+date: Wed, 06 Aug 2025 16:11:48 GMT
+connection: close
+###
+GET {{baseUrl}}/api/info/:code
+
+HTTP/1.1 404  - Not Found
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 30
+etag: W/"1e-e6ccQueo/ErcOrYOUtjdg4JpFT4"
+date: Wed, 06 Aug 2025 16:11:48 GMT
+connection: close
+###
+GET {{baseUrl}}/:code
+
+HTTP/1.1 404  - Not Found
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 30
+etag: W/"1e-e6ccQueo/ErcOrYOUtjdg4JpFT4"
+date: Wed, 06 Aug 2025 16:11:48 GMT
+connection: close
+###
+GET {{baseUrl}}/api/info/nonexistent
+
+HTTP/1.1 404  - Not Found
+x-powered-by: Express
+access-control-allow-origin: *
+content-type: application/json; charset=utf-8
+content-length: 30
+etag: W/"1e-e6ccQueo/ErcOrYOUtjdg4JpFT4"
+date: Wed, 06 Aug 2025 16:11:48 GMT
+connection: close
